@@ -1,32 +1,20 @@
-# J.A.R.V.I.S. iPad Cloud Upgrade
+# J.A.R.V.I.S. iPad Cloud — Upgrade
 
-Files:
-- `app.py`: Flask backend and responsive holographic HUD.
-- `requirements.txt`: Python packages.
-- `Procfile`: Render/Gunicorn start command.
+## Included
+- `app.py`: updated dashboard and existing CLōD-compatible Flask backend
+- `requirements.txt`: Python dependencies
+- `Procfile`: Render web process
 
-Keep these existing Render environment variables unchanged:
-`AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, `AI_PROVIDER_NAME`.
-Never place API keys in GitHub or browser code.
+## Deploy
+1. Keep your existing Render environment variables unchanged.
+2. Replace the repository's `app.py`, `requirements.txt`, and `Procfile` with these files.
+3. Keep the Render start command as `gunicorn app:app --bind 0.0.0.0:$PORT` (or use the included Procfile).
+4. Commit and push the changes, then let Render deploy.
 
-Deploy:
-1. Back up the current working GitHub file.
-2. Upload these files to the existing repository.
-3. Ensure Render uses `gunicorn app:app --bind 0.0.0.0:$PORT`.
-4. Deploy and test `/health`, `/api/status`, and the website.
+Do not put API keys or PINs in these files or commit them to GitHub.
 
-Included:
-- Animated hologram and HUD, QUICK/FULL chat, British browser speech output.
-- Push-to-talk browser speech recognition (support varies by Safari/iPadOS).
-- Local browser notes (not cloud-synced).
-- Weather/map search launchers, Apple Music/Spotify launchers.
-- SMS/email composer launchers (the user reviews and sends).
-- Smart-home launch point and browser-level controls.
-
-Limitations:
-- Real smart-home control requires a compatible authenticated integration.
-- Music playback is handled by the music service.
-- SMS/email are not sent automatically.
-- A webpage cannot control arbitrary iPad settings or other apps.
-- Microphone is push-to-talk; no hidden or always-on recording.
-- QUICK and FULL each make one provider request to avoid unnecessary API usage.
+## Notes
+- Contacts, custom app links and notes are stored in this browser on this device using local browser storage.
+- The app PIN only hides this page in the current browser; it is not iPad-level security.
+- App links open supported websites/apps only. iPadOS does not let a website control every installed app.
+- Voice output uses browser speech synthesis. Voice input depends on browser support; if unavailable, use the iPad keyboard dictation feature if enabled.

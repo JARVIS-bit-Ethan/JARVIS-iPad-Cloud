@@ -13,86 +13,149 @@ HTML = r"""
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020914">
 <title>J.A.R.V.I.S.</title>
 <style>
-:root{--cyan:#39cfff;--blue:#078cff;--deep:#020914;--edge:#087dcb;--text:#d9f5ff}
+:root{--cyan:#39cfff;--blue:#078cff;--deep:#020914;--edge:#087dcb;--text:#d9f5ff;--panel:#03172c;--scale:1}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 30% 48%,#06346b 0,#03172e 38%,#01050d 82%);color:var(--text);font:14px/1.4 Arial,system-ui,sans-serif;min-height:100vh}
-button,textarea{font:inherit;color:inherit}
-.top{height:82px;padding:10px 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #087bc0;background:#020a17eF;gap:10px}
-.brand{font-size:clamp(18px,2.5vw,30px);font-weight:800;letter-spacing:.16em;color:#dff7ff;text-shadow:0 0 16px #1b9cff}
-.brand small{display:block;font-size:9px;letter-spacing:.14em;color:#68cfff;font-weight:500}
-.connection{text-align:center;border:1px solid #087fca;padding:8px 20px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);font-size:12px}
-.connection b{color:#59ff9a;display:block;font-size:15px;letter-spacing:.1em}
-.nav{display:flex;justify-content:flex-end;gap:6px}
-.nav button{min-width:54px;padding:8px 7px;background:#03162d;border:1px solid #087bc0;border-radius:8px;color:#8de6ff;font-size:10px}
-.nav button span{display:block;font-size:19px}
-.layout{max-width:1600px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,1fr);gap:12px}
-.left{min-height:calc(100vh - 108px);display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto;gap:8px;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 27% 43%,#06346b 0,#03172e 38%,#01050d 82%);color:var(--text);font:14px/1.45 Arial,system-ui,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{min-height:76px;padding:10px 18px;display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(260px,1fr);align-items:center;border-bottom:1px solid #087bc0;background:#020a17ed;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-size:clamp(18px,2.2vw,29px);font-weight:800;letter-spacing:.14em;color:#dff7ff;text-shadow:0 0 16px #1b9cff}
+.brand small{display:block;font-size:9px;letter-spacing:.13em;color:#68cfff;font-weight:500}
+.connection{text-align:center;border:1px solid #087fca;padding:7px 16px;font-size:11px;white-space:nowrap}
+.connection b{color:#59ff9a;display:block;font-size:14px;letter-spacing:.1em}
+.nav{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.nav button,.hudbtn{background:linear-gradient(#05284a,#031326);border:1px solid #087bd0;border-radius:6px;padding:9px 10px;color:#8de6ff}
+.nav button{font-size:10px;min-width:57px}
+.nav button span{display:block;font-size:17px}
+button:hover{border-color:#7beaff;box-shadow:0 0 12px #078cff66}
+button:disabled{opacity:.55;cursor:wait}
+.layout{max-width:1700px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:14px}
+.left{min-height:calc(100vh - 110px);display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:minmax(400px,1fr) auto;gap:10px;min-width:0}
 .rail{display:flex;flex-direction:column;gap:9px;padding-top:8px}
-.tile{border:1px solid #078bd5;background:linear-gradient(135deg,#062b52dd,#020d1d);padding:9px 8px;color:#6edbff;box-shadow:0 0 12px #007dff25;font-size:10px;letter-spacing:.08em}
-.tile strong{display:block;color:#e3faff;font-size:16px;letter-spacing:0;margin-top:3px}
-.arc{margin:auto;width:78px;height:78px;border:3px solid #079cff;border-radius:50%;box-shadow:0 0 20px #078cff,inset 0 0 18px #078cff;display:grid;place-items:center;color:#b7f4ff;font-size:30px;position:relative}
-.arc:after{content:"";position:absolute;inset:-10px;border:1px dashed #32caff;border-radius:50%;animation:spin 12s linear infinite}
-.projection{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#007de955,transparent 54%)}
-.projection:before{content:"";position:absolute;bottom:3%;width:82%;height:40px;border:2px solid #16bfff;border-radius:50%;box-shadow:0 0 24px #078cff, inset 0 0 20px #078cff;transform:perspective(100px) rotateX(25deg)}
+.tile{border:1px solid #078bd5;background:linear-gradient(135deg,#062b52dd,#020d1d);padding:10px 8px;color:#6edbff;box-shadow:0 0 12px #007dff25;font-size:10px;letter-spacing:.08em}
+.tile strong{display:block;color:#e3faff;font-size:15px;letter-spacing:0;margin-top:3px;overflow-wrap:anywhere}
+.arc{margin:auto;width:72px;height:72px;border:3px solid #079cff;border-radius:50%;box-shadow:0 0 20px #078cff,inset 0 0 18px #078cff;display:grid;place-items:center;color:#b7f4ff;font-size:28px;position:relative}
+.arc:after{content:"";position:absolute;inset:-9px;border:1px dashed #32caff;border-radius:50%;animation:spin 12s linear infinite}
+.projection{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:390px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#007de955,transparent 54%);border:1px solid #087bc044}
+.projection:before{content:"";position:absolute;bottom:3%;width:82%;height:40px;border:2px solid #16bfff;border-radius:50%;box-shadow:0 0 24px #078cff,inset 0 0 20px #078cff;transform:perspective(100px) rotateX(25deg)}
 .projection:after{content:"";position:absolute;width:min(90%,540px);aspect-ratio:1;border:1px solid #19baff66;border-radius:50%;box-shadow:0 0 28px #078cff33,inset 0 0 25px #078cff22;animation:spin 30s linear infinite}
-.holo{position:relative;z-index:1;width:100%;max-height:76vh;object-fit:contain;filter:drop-shadow(0 0 20px #078cffaa);animation:float 4s ease-in-out infinite}
+.holo{position:relative;z-index:1;width:100%;max-height:70vh;object-fit:contain;filter:drop-shadow(0 0 20px #078cffaa);animation:float 4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.quickbar{grid-column:1/3;display:flex;gap:7px;flex-wrap:wrap;border:1px solid #078bd5;background:#03162c;padding:8px}
-.quickbar button{flex:1;min-width:66px}
-.hudbtn{background:linear-gradient(#05284a,#031326);border:1px solid #078bd5;border-radius:5px;padding:10px 8px;color:#80e5ff;cursor:pointer}
-.hudbtn:hover{box-shadow:0 0 14px #078cff88;border-color:#5de4ff}
-.right{min-height:calc(100vh - 108px);border:2px solid #087bc0;background:linear-gradient(145deg,#03172c,#010711 72%);box-shadow:0 0 24px #008cff25;clip-path:polygon(0 16px,16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);padding:14px;display:flex;flex-direction:column;min-width:0}
-.heading{font-size:15px;letter-spacing:.2em;color:#68dfff;border-bottom:1px solid #087bc0;padding:7px 5px 12px}
-#messages{flex:1;overflow:auto;padding:10px 5px;min-height:250px}
-.message{padding:13px 15px;border:1px solid #087bc0;background:#03172e;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 0 14px #008cff18}
+.quickbar{grid-column:1/3;display:flex;gap:8px;flex-wrap:wrap;border:1px solid #078bd5;background:#03162c;padding:9px}
+.quickbar button{flex:1;min-width:95px}
+.right{min-height:calc(100vh - 110px);min-width:0;border:1px solid #087bc0;background:linear-gradient(145deg,#03172c,#010711 72%);box-shadow:0 0 24px #008cff25;padding:14px;display:flex;flex-direction:column}
+.heading{font-size:14px;letter-spacing:.16em;color:#68dfff;border-bottom:1px solid #087bc0;padding:7px 5px 12px}
+#messages{flex:1;overflow:auto;padding:10px 5px;min-height:260px;max-height:calc(100vh - 330px)}
+.message{padding:12px 14px;border:1px solid #087bc0;background:#03172e;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .message.user{background:#082341;border-color:#138bd5}
 .composer{border-top:1px solid #087bc0;padding-top:12px}
-.modes{display:flex;gap:7px;margin-bottom:8px}
-textarea{width:100%;min-height:76px;resize:vertical;background:#020d1d;border:1px solid #087bc0;padding:12px;outline:none}
-.actions{display:flex;gap:8px;margin-top:8px}.actions button:first-child{flex:1}
+.modes,.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+textarea{width:100%;min-height:78px;resize:vertical;background:#020d1d;border:1px solid #087bc0;padding:12px;outline:none;border-radius:4px}
+.actions{margin-top:8px}.actions #send{flex:1}
 .foot{font-size:10px;color:#67a9c9;margin-top:8px}
-@media(max-width:850px){.top{grid-template-columns:1fr auto;height:auto}.connection{grid-column:1/3;grid-row:2}.nav{grid-column:2;grid-row:1}.nav button{min-width:40px}.layout{grid-template-columns:1fr}.left{min-height:480px;grid-template-columns:85px 1fr}.right{min-height:560px}.tile{padding:7px 5px}.tile strong{font-size:13px}.holo{max-height:390px}}
-@media(max-width:430px){.brand{font-size:16px}.nav button{font-size:8px;padding:6px 4px}.nav button span{font-size:15px}.layout{padding:7px}.left{grid-template-columns:70px 1fr}.arc{width:54px;height:54px;font-size:22px}}
+.panel{display:none;margin:8px 0;padding:12px;border:1px solid #087bc0;background:#041a31}
+.panel.active{display:block}
+.panel h3{margin:0 0 10px;color:#8de6ff;font-size:13px;letter-spacing:.12em}
+.fieldrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fieldrow input,.fieldrow select{min-width:0;flex:1;background:#020d1d;border:1px solid #087bc0;padding:10px;border-radius:4px}
+.contact,.appitem,.note{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;margin:7px 0;background:#061f39;border:1px solid #07588c;overflow-wrap:anywhere}
+.contact-actions{display:flex;gap:5px;flex-wrap:wrap}
+.contact-actions a,.appitem a{color:#8de6ff;text-decoration:none;border:1px solid #087bc0;padding:5px 8px;border-radius:4px;font-size:11px}
+.small{font-size:11px;color:#8abbd4}
+.overlay{position:fixed;inset:0;background:#010611f2;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.lockbox{width:min(390px,100%);padding:24px;border:1px solid #078bd5;background:#04172c;box-shadow:0 0 35px #078cff66;text-align:center}
+.lockbox h2{letter-spacing:.18em;color:#8de6ff}
+.lockbox input{width:100%;padding:12px;margin:10px 0;background:#010914;border:1px solid #087bc0;text-align:center;letter-spacing:.3em}
+.toast{color:#ffc76b;min-height:18px;font-size:12px}
+@media(min-width:1200px){.layout{padding:18px}.left{grid-template-columns:128px minmax(0,1fr)}.projection{min-height:520px}.right{padding:18px}}
+@media(max-width:980px){.top{grid-template-columns:1fr auto}.connection{grid-column:1/3;grid-row:2}.nav{grid-column:2;grid-row:1}.layout{grid-template-columns:1fr}.left{min-height:470px}.right{min-height:560px}#messages{max-height:none}}
+@media(max-width:560px){.top{position:relative;padding:10px;grid-template-columns:1fr}.brand{font-size:19px}.nav{grid-column:1;grid-row:auto;justify-content:flex-start}.connection{grid-column:1;grid-row:auto;text-align:left}.nav button{min-width:48px;padding:7px 5px}.layout{padding:8px;gap:9px}.left{min-height:420px;grid-template-columns:72px minmax(0,1fr);grid-template-rows:minmax(320px,1fr) auto}.tile{padding:7px 5px;font-size:9px}.tile strong{font-size:12px}.arc{width:48px;height:48px;font-size:20px}.projection{min-height:320px}.holo{max-height:350px}.right{padding:10px;min-height:530px}.heading{font-size:11px}#messages{min-height:220px}.quickbar button{min-width:42%;font-size:11px}.contact{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand">J.A.R.V.I.S.<small>JUST A RATHER VALUABLE INTELLIGENT SYSTEM</small></div>
  <div class="connection"><b>● SYSTEM ONLINE</b>Connected to CLōD</div>
- <nav class="nav">
-  <button onclick="quickAction('Home')"><span>⌂</span>Home</button>
-  <button onclick="quickAction('Weather')"><span>☼</span>Weather</button>
-  <button onclick="quickAction('Travel')"><span>✈</span>Travel</button>
-  <button onclick="quickAction('Music')"><span>♫</span>Music</button>
-  <button onclick="quickAction('Contacts')"><span>♙</span>Contacts</button>
-  <button onclick="quickAction('Settings')"><span>⚙</span>Settings</button>
+ <nav class="nav" aria-label="JARVIS navigation">
+  <button onclick="showPanel('home')"><span>⌂</span>Home</button>
+  <button onclick="showPanel('weather')"><span>☼</span>Weather</button>
+  <button onclick="showPanel('travel')"><span>✈</span>Travel</button>
+  <button onclick="showPanel('music')"><span>♫</span>Music</button>
+  <button onclick="showPanel('contacts')"><span>♙</span>Contacts</button>
+  <button onclick="showPanel('apps')"><span>▦</span>Apps</button>
+  <button onclick="showPanel('settings')"><span>⚙</span>Settings</button>
  </nav>
 </header>
 <main class="layout">
  <section class="left">
   <aside class="rail">
    <div class="tile">MODE<strong id="modeLabel">QUICK</strong></div>
-   <div class="tile">STATUS<strong>Ready</strong></div>
-   <div class="tile">VOICE<strong>British</strong></div>
+   <div class="tile">STATUS<strong id="statusLabel">Ready</strong></div>
+   <div class="tile">VOICE<strong id="voiceStatus">British</strong></div>
    <div class="arc">◉</div>
-   <div class="tile">MEMORY<strong>Browser notes</strong></div>
+   <div class="tile">MEMORY<strong>On device</strong></div>
    <div class="tile">PROJECTION<strong>Active</strong></div>
   </aside>
   <div class="projection"><img class="holo" src="__IMAGE__" alt="Blue JARVIS holographic human projection"></div>
   <div class="quickbar">
-   <button class="hudbtn" onclick="quickAction('Standby')">☾ Standby</button>
-   <button class="hudbtn" onclick="quickAction('Lock')">▣ Lock</button>
-   <button class="hudbtn" onclick="quickAction('Brightness')">☼ Brightness</button>
-   <button class="hudbtn" onclick="quickAction('Memory')">▤ Memory</button>
+   <button class="hudbtn" onclick="standby()">☾ Standby</button>
+   <button class="hudbtn" onclick="lockApp()">▣ Lock</button>
+   <button class="hudbtn" onclick="adjustBrightness()">☼ Brightness</button>
+   <button class="hudbtn" onclick="showPanel('memory')">▤ Memory</button>
   </div>
  </section>
  <section class="right">
-  <div class="heading">J.A.R.V.I.S. · COMMUNICATION CHANNEL</div>
-  <div id="messages"><div class="message">JARVIS: Fully operational and at your service. How may I assist you today?</div></div>
-  <div class="composer">
+  <div class="heading" id="channelHeading">J.A.R.V.I.S. · COMMUNICATION CHANNEL</div>
+  <div id="messages" aria-live="polite"><div class="message">JARVIS: Fully operational and at your service. How may I assist you today?</div></div>
+
+  <section class="panel" id="panel-contacts">
+   <h3>CONTACTS · STORED ON THIS DEVICE</h3>
+   <div class="fieldrow"><input id="contactName" placeholder="Name" autocomplete="name"><input id="contactPhone" placeholder="Phone number" type="tel" autocomplete="tel"></div>
+   <div class="fieldrow"><input id="contactEmail" placeholder="Email address" type="email" autocomplete="email"><button class="hudbtn" onclick="addContact()">ADD CONTACT</button></div>
+   <div class="small">Contacts stay in this browser on this device. They are not sent to the JARVIS server.</div>
+   <div id="contactList"></div>
+  </section>
+
+  <section class="panel" id="panel-apps">
+   <h3>APP LAUNCHER · SUPPORTED LINKS</h3>
+   <div id="appList"></div>
+   <div class="fieldrow"><input id="customAppName" placeholder="App/site name"><input id="customAppUrl" placeholder="https://website.com" inputmode="url"><button class="hudbtn" onclick="addApp()">ADD LINK</button></div>
+   <div class="small">Only apps and websites with supported links can open. iPadOS does not allow a website to control or launch every installed app.</div>
+  </section>
+
+  <section class="panel" id="panel-weather">
+   <h3>WEATHER</h3>
+   <p class="small">Open a live forecast in a new tab.</p>
+   <div class="fieldrow"><a class="hudbtn" href="https://www.weather.com/" target="_blank" rel="noopener">OPEN WEATHER</a><a class="hudbtn" href="https://www.bom.gov.au/" target="_blank" rel="noopener">AUSTRALIAN BOM</a></div>
+  </section>
+  <section class="panel" id="panel-travel">
+   <h3>TRAVEL</h3>
+   <p class="small">Open maps or public transport information.</p>
+   <div class="fieldrow"><a class="hudbtn" href="https://maps.apple.com/" target="_blank" rel="noopener">APPLE MAPS</a><a class="hudbtn" href="https://www.google.com/maps" target="_blank" rel="noopener">GOOGLE MAPS</a><a class="hudbtn" href="https://www.ptv.vic.gov.au/" target="_blank" rel="noopener">PUBLIC TRANSPORT</a></div>
+  </section>
+  <section class="panel" id="panel-music">
+   <h3>MUSIC</h3>
+   <div class="fieldrow"><a class="hudbtn" href="https://music.apple.com/" target="_blank" rel="noopener">APPLE MUSIC</a><a class="hudbtn" href="https://open.spotify.com/" target="_blank" rel="noopener">SPOTIFY</a></div>
+  </section>
+  <section class="panel" id="panel-memory">
+   <h3>LOCAL MEMORY NOTES</h3>
+   <div class="fieldrow"><input id="memoryInput" placeholder="Add a note for this browser"><button class="hudbtn" onclick="saveNote()">SAVE NOTE</button></div>
+   <div id="memoryList"></div>
+   <div class="small">Notes are stored in this browser only. Clearing browser website data may remove them.</div>
+  </section>
+  <section class="panel" id="panel-settings">
+   <h3>SETTINGS</h3>
+   <div class="fieldrow"><button class="hudbtn" onclick="toggleVoice()">TOGGLE VOICE</button><button class="hudbtn" onclick="setLock()">SET / CHANGE APP PIN</button><button class="hudbtn" onclick="clearLocalData()">CLEAR LOCAL CONTACTS & NOTES</button></div>
+   <p class="small">The app PIN only covers this JARVIS page in this browser. It does not lock the iPad or protect the server. Use the iPad's own passcode for device security.</p>
+  </section>
+
+  <div class="composer" id="composer">
    <div class="modes"><button class="hudbtn" onclick="setMode('QUICK')">QUICK</button><button class="hudbtn" onclick="setMode('FULL')">FULL</button><button class="hudbtn" id="voiceBtn" onclick="toggleVoice()">VOICE: ON</button></div>
    <textarea id="prompt" placeholder="Enter a message for JARVIS..."></textarea>
    <div class="actions"><button class="hudbtn" id="send" onclick="sendMessage()">SEND MESSAGE</button><button class="hudbtn" onclick="listen()">🎙 MIC</button><button class="hudbtn" onclick="typeFocus()">TYPE</button></div>
@@ -100,23 +163,53 @@ textarea{width:100%;min-height:76px;resize:vertical;background:#020d1d;border:1p
   </div>
  </section>
 </main>
+
+<div class="overlay" id="lockOverlay">
+ <div class="lockbox">
+  <h2>J.A.R.V.I.S.</h2><p id="lockPrompt">Enter your app PIN to continue.</p>
+  <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+  <div class="fieldrow"><button class="hudbtn" onclick="unlockApp()">UNLOCK</button></div>
+  <div class="toast" id="lockError"></div>
+  <p class="small">This is an app-only screen lock, not an iPad security feature.</p>
+ </div>
+</div>
 <script>
-let mode="QUICK",voice=true;
+let mode="QUICK",voice=true,brightness=1,activePanel="home",locked=false;
 const box=document.getElementById("prompt"),messages=document.getElementById("messages");
+const $=id=>document.getElementById(id);
 function add(t,user=false){let e=document.createElement("div");e.className="message"+(user?" user":"");e.textContent=(user?"YOU: ":"JARVIS: ")+t;messages.appendChild(e);messages.scrollTop=messages.scrollHeight;}
-function setMode(m){mode=m;document.getElementById("modeLabel").textContent=m;add(m+" mode selected.");}
-function toggleVoice(){voice=!voice;document.getElementById("voiceBtn").textContent="VOICE: "+(voice?"ON":"OFF");if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel();}
-function say(t){if(voice&&"speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.94;speechSynthesis.speak(u);}}
-async function sendMessage(){let message=box.value.trim();if(!message)return;box.value="";add(message,true);let b=document.getElementById("send");b.disabled=true;try{let r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,mode})});let d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");add(d.reply||"No response received.");say(d.reply||"");}catch(e){add("Cloud AI connection issue: "+e.message);}finally{b.disabled=false;}}
+function setMode(m){mode=m;$("modeLabel").textContent=m;add(m+" mode selected.");}
+function toggleVoice(){voice=!voice;$("voiceBtn").textContent="VOICE: "+(voice?"ON":"OFF");$("voiceStatus").textContent=voice?"British":"Muted";if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel();}
+function say(t){if(voice&&"speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.94;let voices=speechSynthesis.getVoices();let british=voices.find(v=>/^en-GB/i.test(v.lang));if(british)u.voice=british;speechSynthesis.speak(u);}}
+async function sendMessage(){let message=box.value.trim();if(!message)return;box.value="";add(message,true);$("statusLabel").textContent="Working";let b=$("send");b.disabled=true;try{let r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,mode})});let d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");add(d.reply||"No response received.");say(d.reply||"");}catch(e){add("Cloud AI connection issue: "+e.message);}finally{b.disabled=false;$("statusLabel").textContent="Ready";}}
 box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
-function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add("Speech recognition is not supported in this browser. Please type instead.");return;}let rec=new SR();rec.lang="en-GB";rec.onresult=e=>{box.value=e.results[0][0].transcript;sendMessage();};rec.onerror=()=>add("Microphone unavailable. Check Safari website permissions.");rec.start();}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add("Voice dictation is not available in this browser. Use the iPad keyboard microphone, if available, or type your message.");return;}let rec=new SR();rec.lang="en-GB";rec.onresult=e=>{box.value=e.results[0][0].transcript;sendMessage();};rec.onerror=()=>add("Microphone unavailable. Check Safari microphone permission for this website.");try{rec.start();add("Listening…");}catch(e){add("Could not start microphone. Please check browser permissions.");}}
 function typeFocus(){box.focus();}
-function quickAction(name){if(name==="Home"){window.scrollTo({top:0,behavior:"smooth"});return;}add(name+" selected. This is a dashboard shortcut; a compatible service integration is still required for live control.");}
+function showPanel(name){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));activePanel=name;if(name!=="home")$("panel-"+name).classList.add("active");$("channelHeading").textContent=name==="home"?"J.A.R.V.I.S. · COMMUNICATION CHANNEL":"J.A.R.V.I.S. · "+name.toUpperCase();$("composer").style.display=name==="home"?"block":"block";if(name==="contacts")renderContacts();if(name==="apps")renderApps();if(name==="memory")renderNotes();if(name==="home")box.focus();}
+function standby(){if("speechSynthesis"in window)speechSynthesis.cancel();add("Entering standby. Select Home to resume.");}
+function adjustBrightness(){brightness=brightness>=1.2?.75:brightness+.15;document.body.style.filter="brightness("+brightness+")";add("Display brightness adjustment applied to this page.");}
+function load(key,def){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(def));}catch(e){return def;}}
+function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){add("Browser storage is unavailable. Your change may not be saved.");}}
+function renderContacts(){let list=load("jarvis_contacts",[]),root=$("contactList");root.replaceChildren();if(!list.length){root.textContent="No contacts added yet.";return;}list.forEach((c,i)=>{let el=document.createElement("div");el.className="contact";let info=document.createElement("div");let strong=document.createElement("strong");strong.textContent=c.name;let sub=document.createElement("div");sub.className="small";sub.textContent=[c.phone,c.email].filter(Boolean).join(" · ");info.append(strong,sub);let actions=document.createElement("div");actions.className="contact-actions";if(c.phone){let call=document.createElement("a");call.href="tel:"+c.phone.replace(/[^+0-9]/g,"");call.textContent="CALL";actions.append(call);let sms=document.createElement("a");sms.href="sms:"+c.phone.replace(/[^+0-9]/g,"");sms.textContent="TEXT";actions.append(sms);}if(c.email){let mail=document.createElement("a");mail.href="mailto:"+c.email;mail.textContent="EMAIL";actions.append(mail);}let del=document.createElement("button");del.className="hudbtn";del.textContent="DELETE";del.onclick=()=>{let a=load("jarvis_contacts",[]);a.splice(i,1);store("jarvis_contacts",a);renderContacts();};actions.append(del);el.append(info,actions);root.append(el);});}
+function addContact(){let name=$("contactName").value.trim(),phone=$("contactPhone").value.trim(),email=$("contactEmail").value.trim();if(!name||(!phone&&!email)){add("Enter a name and at least a phone number or email address.");return;}let a=load("jarvis_contacts",[]);a.push({name,phone,email});store("jarvis_contacts",a);$("contactName").value=$("contactPhone").value=$("contactEmail").value="";renderContacts();add("Contact saved on this device.");}
+const defaultApps=[["Apple Music","https://music.apple.com/"],["Spotify","https://open.spotify.com/"],["YouTube","https://www.youtube.com/"],["Google Maps","https://www.google.com/maps"],["Apple Maps","https://maps.apple.com/"],["Gmail","https://mail.google.com/"],["Calendar","https://calendar.google.com/"],["ChatGPT","https://chatgpt.com/"]];
+function renderApps(){let root=$("appList");root.replaceChildren();let apps=load("jarvis_apps",defaultApps);apps.forEach((a,i)=>{let el=document.createElement("div");el.className="appitem";let n=document.createElement("strong");n.textContent=a[0];let link=document.createElement("a");link.href=a[1];link.target="_blank";link.rel="noopener";link.textContent="OPEN";el.append(n,link);if(i>=defaultApps.length){let del=document.createElement("button");del.className="hudbtn";del.textContent="REMOVE";del.onclick=()=>{let x=load("jarvis_apps",defaultApps);x.splice(i,1);store("jarvis_apps",x);renderApps();};el.append(del);}root.append(el);});}
+function addApp(){let name=$("customAppName").value.trim(),url=$("customAppUrl").value.trim();try{let u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error();let a=load("jarvis_apps",defaultApps);a.push([name||u.hostname,u.href]);store("jarvis_apps",a);$("customAppName").value=$("customAppUrl").value="";renderApps();}catch(e){add("Please enter a valid website address beginning with https://");}}
+function renderNotes(){let root=$("memoryList");root.replaceChildren();load("jarvis_notes",[]).forEach((n,i)=>{let el=document.createElement("div");el.className="note";let t=document.createElement("span");t.textContent=n;let d=document.createElement("button");d.className="hudbtn";d.textContent="DELETE";d.onclick=()=>{let a=load("jarvis_notes",[]);a.splice(i,1);store("jarvis_notes",a);renderNotes();};el.append(t,d);root.append(el);});}
+function saveNote(){let v=$("memoryInput").value.trim();if(!v)return;let a=load("jarvis_notes",[]);a.push(v);store("jarvis_notes",a);$("memoryInput").value="";renderNotes();}
+function setLock(){let existing=localStorage.getItem("jarvis_pin");let pin=prompt(existing?"Enter a new 4–8 digit app PIN:":"Create a 4–8 digit app PIN:");if(pin===null)return;if(!/^\d{4,8}$/.test(pin)){add("PIN must contain 4 to 8 digits.");return;}localStorage.setItem("jarvis_pin",pin);add("App PIN saved in this browser. This is not device-level security.");}
+function lockApp(){let pin=localStorage.getItem("jarvis_pin");if(!pin){add("Set an app PIN in Settings before using the app lock.");showPanel("settings");return;}locked=true;$("lockOverlay").classList.add("show");$("pinInput").value="";$("pinInput").focus();}
+function unlockApp(){let pin=localStorage.getItem("jarvis_pin");if($("pinInput").value===pin){locked=false;$("lockOverlay").classList.remove("show");$("lockError").textContent="";add("App unlocked.");}else{$("lockError").textContent="PIN not recognised.";}}
+function clearLocalData(){if(!confirm("Delete locally stored contacts, app links and notes from this browser?"))return;["jarvis_contacts","jarvis_apps","jarvis_notes"].forEach(k=>localStorage.removeItem(k));renderContacts();renderApps();renderNotes();add("Local contacts, app links and notes cleared.");}
+$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlockApp();});
+showPanel("home");
 </script>
 </body>
 </html>
 """
 HTML = HTML.replace("__IMAGE__", _hologram)
+
+
 
 def limited(ip):
     now = time.time()
