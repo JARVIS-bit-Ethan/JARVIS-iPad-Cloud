@@ -34,7 +34,7 @@ button:hover{border-color:#7beaff;box-shadow:0 0 12px #078cff66}button:disabled{
 .left{min-height:0;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:minmax(420px,68vh) auto;gap:10px;min-width:0}
 .rail{display:flex;flex-direction:column;gap:9px;padding-top:8px;min-width:0}.tile{border:1px solid #078bd5;background:linear-gradient(135deg,#062b52dd,#020d1d);padding:10px 8px;color:#6edbff;box-shadow:0 0 12px #007dff25;font-size:10px;letter-spacing:.08em}
 .tile strong{display:block;color:#e3faff;font-size:15px;letter-spacing:0;margin-top:3px;overflow-wrap:anywhere}
-.arc{margin:auto;width:68px;height:68px;border:3px solid #079cff;border-radius:50%;box-shadow:0 0 20px #078cff,inset 0 0 18px #078cff;display:grid;place-items:center;color:#b7f4ff;font-size:28px;position:relative;flex:0 0 auto}
+.arc{appearance:none;-webkit-appearance:none;padding:0;background:transparent;cursor:pointer;margin:auto;width:68px;height:68px;border:3px solid #079cff;border-radius:50%;box-shadow:0 0 20px #078cff,inset 0 0 18px #078cff;display:grid;place-items:center;color:#b7f4ff;font-size:28px;position:relative;flex:0 0 auto}
 .arc:after{content:"";position:absolute;inset:-9px;border:1px dashed #32caff;border-radius:50%;animation:spin 12s linear infinite}
 .projection{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:420px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#007de955,transparent 54%);border:1px solid #087bc044}
 .projection:before{content:"";position:absolute;bottom:3%;width:82%;height:40px;border:2px solid #16bfff;border-radius:50%;box-shadow:0 0 24px #078cff,inset 0 0 20px #078cff;transform:perspective(100px) rotateX(25deg)}
@@ -125,7 +125,7 @@ button:hover{border-color:#7beaff;box-shadow:0 0 12px #078cff66}button:disabled{
    <div class="tile">MODE<strong id="modeLabel">QUICK</strong></div>
    <div class="tile">STATUS<strong id="statusLabel">Ready</strong></div>
    <div class="tile">VOICE<strong id="voiceStatus">British</strong></div>
-   <div class="arc">◉</div>
+   <button class="arc" type="button" onclick="listen()" aria-label="Activate microphone" title="Activate microphone">◉</button>
    <div class="tile">MEMORY<strong>On device</strong></div>
    <div class="tile">PROJECTION<strong>Active</strong></div>
   </aside>
